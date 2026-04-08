@@ -6,7 +6,9 @@ import ServicesSection from "@/components/ServicesSection.astro";
 import CtaBannerSection from "@/components/CtaBannerSection.astro";
 import ContactSection from "@/components/ContactSection.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
-import { ALL_SERVICES } from "@/data/site";
+import PrimaryButton from "@/components/PrimaryButton.astro";
+import Icon from "@/components/Icon.astro";
+import { ALL_SERVICES, PHONE_DISPLAY, PHONE_TEL } from "@/data/site";
 import pagesContent from "@/data/pages-content.json";
 
 interface PageSection {
@@ -29,27 +31,41 @@ const { service } = Astro.props;
 const slug = service.slug;
 const page = (pagesContent as Record<string, PageContent>)[`svc-${slug}`];
 
-// Most services have 3 detail images (a/b/c). Sliding Door Installation only has 2.
-const detailImageCount = slug === "sliding-door-installation" ? 2 : 3;
-const detailImages = ["a", "b", "c"]
-  .slice(0, detailImageCount)
-  .map((letter) => `/images/services/${slug}-${letter}.jpg`);
+// Per-section image map. Default pattern (extracted from live site):
+//   intro:    main service image (left)
+//   benefits: -a (right)
+//   why:      -c (left)
+//   process:  -b (left)
+const images = {
+  intro: service.image,
+  benefits: `/images/services/${slug}-a.jpg`,
+  why: `/images/services/${slug}-c.jpg`,
+  process: `/images/services/${slug}-b.jpg`,
+};
 
-// Identify the named sections we render explicitly so we don't double-render them
-const introSection = page?.sections.find((s) => s.heading === service.title || s.heading.toLowerCase() === service.title.toLowerCase());
-const benefitsSection = page?.sections.find((s) => /^Benefits of/i.test(s.heading));
-const whySection = page?.sections.find((s) => /^Why Choose/i.test(s.heading));
-const processSection = page?.sections.find((s) => /Process$/i.test(s.heading));
-const faqSection = page?.sections.find((s) => /Frequently Asked|FAQ/i.test(s.heading));
-// Anything left over (e.g. "Restore Performance Without Full Replacement") becomes a generic content block
-const otherSections = page?.sections.filter(
+// Find each section by heading pattern
+const findSection = (predicate: (heading: string) => boolean): PageSection | undefined =>
+  page?.sections.find((s) => predicate(s.heading));
+
+const introSection = findSection((h) => h === service.title || h.toLowerCase() === service.title.toLowerCase());
+const benefitsSection = findSection((h) => /^Benefits of/i.test(h));
+const whySection = findSection((h) => /^Why Choose/i.test(h));
+const processSection = findSection((h) => /Process$/i.test(h));
+const faqSection = findSection((h) => /Frequently Asked|FAQ/i.test(h));
+
+// "Restore Performance Without Full Replacement" / "Protect Your Home with Premium..."
+// is a unique full-width text section between Why Choose and Process.
+const usedHeadings = new Set([
+  introSection?.heading,
+  benefitsSection?.heading,
+  whySection?.heading,
+  processSection?.heading,
+  faqSection?.heading,
+]);
+const middleSection = page?.sections.find(
   (s) =>
-    s !== introSection &&
-    s !== benefitsSection &&
-    s !== whySection &&
-    s !== processSection &&
-    s !== faqSection &&
-    !/Get a free estimate|Schedule your free|Explore More Services|our wide range/i.test(s.heading)
+    !usedHeadings.has(s.heading) &&
+    !/Get a free estimate|Schedule your free|Explore More Services|our wide range|Contact us|Frequently/i.test(s.heading)
 );
 ---
 
@@ -58,168 +74,157 @@ const otherSections = page?.sections.filter(
   <main class="flex-1">
     <InnerHero title={page?.h1 || service.title} />
 
-    {/* Intro: image + headline + paragraphs */}
+    {/* Section 1 — Intro: image LEFT, text RIGHT */}
     <section class="bg-white">
-      <div class="mx-auto max-w-[1240px] px-5 lg:px-12 py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        <div class="lg:col-span-5">
-          <img src={service.image} alt={service.title} class="w-full h-auto shadow-[0_8px_24px_rgba(0,0,0,0.08)]" />
+      <div class="mx-auto max-w-[1200px] px-5 lg:px-12 py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-6">
+          <img src={images.intro} alt={service.title} class="w-full h-auto" />
         </div>
-        <div class="lg:col-span-7">
-          <div class="font-[Bebas_Neue] text-[20px] uppercase text-[#101010] tracking-wider">Service Detail</div>
-          <div class="mt-2 mb-6 h-[3px] w-12 bg-[#004AAD]" aria-hidden="true"></div>
-          <h2 class="font-[Bebas_Neue] text-[36px] sm:text-[44px] lg:text-[48px] leading-[1.05] uppercase text-[#1D1D1D] font-medium">
+        <div class="lg:col-span-6">
+          <h2 class="font-[Bebas_Neue] text-[42px] sm:text-[50px] lg:text-[55px] leading-[1] text-[#333333] font-medium">
             {service.title}
           </h2>
           {introSection?.intro.map((p) => (
-            <p class="mt-6 text-[16px] leading-[28px] text-[#7A7A7A]">{p}</p>
+            <p class="mt-6 font-[Roboto] text-[16px] leading-[26px] text-[#4D4D4D]">{p}</p>
           ))}
-          <a href="#contact" class="mt-8 inline-flex items-center justify-center gap-2 px-[30px] py-[15px] font-medium text-[16px] leading-[26px] bg-[#004AAD] text-white border-2 border-[#004AAD] hover:bg-[#003a87] transition-colors">
-            Get a Free Estimate
-          </a>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <PrimaryButton href={`tel:${PHONE_TEL}`} variant="solid">
+              <Icon name="phone" class="h-4 w-4" />
+              {PHONE_DISPLAY}
+            </PrimaryButton>
+            <PrimaryButton href="#contact">Free Estimate</PrimaryButton>
+          </div>
         </div>
       </div>
     </section>
 
-    {/* Benefits — bullet list with intro */}
+    {/* Section 2 — Benefits: image RIGHT, text LEFT */}
     {benefitsSection && (
-      <section class="bg-[#F5F5F5]">
-        <div class="mx-auto max-w-[1240px] px-5 lg:px-12 py-20">
-          <div class="text-center max-w-[800px] mx-auto">
-            <div class="font-[Bebas_Neue] text-[20px] uppercase tracking-wider text-[#101010]">Benefits</div>
-            <div class="mx-auto mt-2 mb-6 h-[3px] w-12 bg-[#004AAD]" aria-hidden="true"></div>
-            <h2 class="font-[Bebas_Neue] text-[36px] sm:text-[44px] leading-[1.08] uppercase font-medium text-[#1D1D1D]">
+      <section class="bg-white">
+        <div class="mx-auto max-w-[1200px] px-5 lg:px-12 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-6 lg:order-1 order-2">
+            <h2 class="font-[Bebas_Neue] text-[42px] sm:text-[50px] lg:text-[55px] leading-[1] text-[#333333] font-medium">
               {benefitsSection.heading}
             </h2>
             {benefitsSection.intro.map((p) => (
-              <p class="mt-6 text-[16px] leading-[28px] text-[#7A7A7A]">{p}</p>
+              <p class="mt-6 font-[Roboto] text-[16px] leading-[26px] text-[#4D4D4D]">{p}</p>
             ))}
+            {benefitsSection.bullets.length > 0 && (
+              <p class="mt-4 font-[Roboto] text-[16px] leading-[26px] text-[#4D4D4D]">
+                {benefitsSection.bullets.map((b, i) => (
+                  <>{i > 0 && <br />}• {b}</>
+                ))}
+              </p>
+            )}
           </div>
-          <ul class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-4 max-w-[1000px] mx-auto">
-            {benefitsSection.bullets.map((b) => (
-              <li class="flex items-start gap-3 bg-white p-5">
-                <span class="flex h-6 w-6 shrink-0 items-center justify-center bg-[#004AAD] text-white text-[14px] mt-0.5">✓</span>
-                <span class="text-[16px] leading-[24px] text-[#4D4D4D]">{b}</span>
-              </li>
-            ))}
-          </ul>
+          <div class="lg:col-span-6 lg:order-2 order-1">
+            <img src={images.benefits} alt={benefitsSection.heading} class="w-full h-auto" />
+          </div>
         </div>
       </section>
     )}
 
-    {/* Gallery — 3 detail images */}
-    <section class="bg-white">
-      <div class="mx-auto max-w-[1240px] px-5 lg:px-12 py-16 lg:py-20">
-        <div class="text-center mb-10">
-          <div class="font-[Bebas_Neue] text-[20px] uppercase tracking-wider text-[#101010]">Our Work</div>
-          <div class="mx-auto mt-2 mb-6 h-[3px] w-12 bg-[#004AAD]" aria-hidden="true"></div>
-          <h2 class="font-[Bebas_Neue] text-[32px] sm:text-[40px] leading-[1.08] uppercase font-medium text-[#1D1D1D]">
-            {service.title} in Action
-          </h2>
-        </div>
-        <div class={`grid gap-6 ${detailImageCount === 2 ? "grid-cols-1 md:grid-cols-2" : "grid-cols-1 md:grid-cols-3"}`}>
-          {detailImages.map((src, i) => (
-            <div class="aspect-[4/3] overflow-hidden bg-white shadow-[0_4px_16px_rgba(0,0,0,0.05)]">
-              <img src={src} alt={`${service.title} example ${i + 1}`} class="h-full w-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" />
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    {/* Why Choose — bullet list */}
+    {/* Section 3 — Why Choose: image LEFT, text RIGHT */}
     {whySection && (
-      <section class="bg-[#F5F5F5]">
-        <div class="mx-auto max-w-[1240px] px-5 lg:px-12 py-20">
-          <div class="text-center max-w-[800px] mx-auto">
-            <div class="font-[Bebas_Neue] text-[20px] uppercase tracking-wider text-[#101010]">Why Us</div>
-            <div class="mx-auto mt-2 mb-6 h-[3px] w-12 bg-[#004AAD]" aria-hidden="true"></div>
-            <h2 class="font-[Bebas_Neue] text-[36px] sm:text-[44px] leading-[1.08] uppercase font-medium text-[#1D1D1D]">
+      <section class="bg-white">
+        <div class="mx-auto max-w-[1200px] px-5 lg:px-12 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-6">
+            <img src={images.why} alt={whySection.heading} class="w-full h-auto" />
+          </div>
+          <div class="lg:col-span-6">
+            <h2 class="font-[Bebas_Neue] text-[42px] sm:text-[50px] lg:text-[55px] leading-[1] text-[#333333] font-medium">
               {whySection.heading}
             </h2>
             {whySection.intro.map((p) => (
-              <p class="mt-6 text-[16px] leading-[28px] text-[#7A7A7A]">{p}</p>
+              <p class="mt-6 font-[Roboto] text-[16px] leading-[26px] text-[#4D4D4D]">{p}</p>
             ))}
+            {whySection.bullets.length > 0 && (
+              <p class="mt-4 font-[Roboto] text-[16px] leading-[26px] text-[#4D4D4D]">
+                {whySection.bullets.map((b, i) => (
+                  <>{i > 0 && <br />}• {b}</>
+                ))}
+              </p>
+            )}
           </div>
-          <ul class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-4 max-w-[1000px] mx-auto">
-            {whySection.bullets.map((b) => (
-              <li class="flex items-start gap-3 bg-white p-5">
-                <span class="flex h-6 w-6 shrink-0 items-center justify-center bg-[#004AAD] text-white text-[14px] mt-0.5">✓</span>
-                <span class="text-[16px] leading-[24px] text-[#4D4D4D]">{b}</span>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
     )}
 
-    {/* Process — numbered steps */}
+    {/* Section 4 — Middle text-only block (Restore / Protect / Upgrade etc.) — full width, no image */}
+    {middleSection && (
+      <section class="bg-white">
+        <div class="mx-auto max-w-[1200px] px-5 lg:px-12 py-12 lg:py-16">
+          <h2 class="font-[Bebas_Neue] text-[42px] sm:text-[50px] lg:text-[55px] leading-[1] text-[#333333] font-medium">
+            {middleSection.heading}
+          </h2>
+          {middleSection.intro.map((p) => (
+            <p class="mt-6 font-[Roboto] text-[16px] leading-[26px] text-[#4D4D4D]">{p}</p>
+          ))}
+          {middleSection.bullets.length > 0 && (
+            <p class="mt-4 font-[Roboto] text-[16px] leading-[26px] text-[#4D4D4D]">
+              {middleSection.bullets.map((b, i) => (
+                <>{i > 0 && <br />}• {b}</>
+              ))}
+            </p>
+          )}
+        </div>
+      </section>
+    )}
+
+    {/* Section 5 — Process: image LEFT, text RIGHT */}
     {processSection && (
       <section class="bg-white">
-        <div class="mx-auto max-w-[1240px] px-5 lg:px-12 py-20">
-          <div class="text-center max-w-[800px] mx-auto">
-            <div class="font-[Bebas_Neue] text-[20px] uppercase tracking-wider text-[#101010]">How We Work</div>
-            <div class="mx-auto mt-2 mb-6 h-[3px] w-12 bg-[#004AAD]" aria-hidden="true"></div>
-            <h2 class="font-[Bebas_Neue] text-[36px] sm:text-[44px] leading-[1.08] uppercase font-medium text-[#1D1D1D]">
+        <div class="mx-auto max-w-[1200px] px-5 lg:px-12 py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-6">
+            <img src={images.process} alt={processSection.heading} class="w-full h-auto" />
+          </div>
+          <div class="lg:col-span-6">
+            <h2 class="font-[Bebas_Neue] text-[42px] sm:text-[50px] lg:text-[55px] leading-[1] text-[#333333] font-medium">
               {processSection.heading}
             </h2>
             {processSection.intro.map((p) => (
-              <p class="mt-6 text-[16px] leading-[28px] text-[#7A7A7A]">{p}</p>
+              <p class="mt-6 font-[Roboto] text-[16px] leading-[26px] text-[#4D4D4D]">{p}</p>
             ))}
+            {processSection.bullets.length > 0 && (
+              <p class="mt-4 font-[Roboto] text-[16px] leading-[26px] text-[#4D4D4D]">
+                {processSection.bullets.map((b, i) => (
+                  <>{i > 0 && <br />}• {b}</>
+                ))}
+              </p>
+            )}
           </div>
-          <ol class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-[1100px] mx-auto">
-            {processSection.bullets.map((b, i) => (
-              <li class="bg-[#F5F5F5] p-6 flex gap-4">
-                <span class="font-[Bebas_Neue] text-[36px] leading-none text-[#004AAD] shrink-0">{String(i + 1).padStart(2, "0")}</span>
-                <span class="text-[16px] leading-[24px] text-[#4D4D4D]">{b}</span>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
     )}
 
-    {/* Generic leftover sections */}
-    {otherSections?.map((s) => (
-      <section class="bg-white">
-        <div class="mx-auto max-w-[1000px] px-5 lg:px-12 py-12 text-center">
-          <h2 class="font-[Bebas_Neue] text-[32px] sm:text-[40px] leading-[1.08] uppercase font-medium text-[#1D1D1D]">
-            {s.heading}
-          </h2>
-          {s.intro.map((p) => (
-            <p class="mt-6 text-[16px] leading-[28px] text-[#7A7A7A]">{p}</p>
-          ))}
-        </div>
-      </section>
-    ))}
+    {/* Related services — uses the existing ServicesSection card grid */}
+    <ServicesSection />
 
     <CtaBannerSection />
-    <ServicesSection />
 
     {/* Service-specific FAQ */}
     {faqSection && faqSection.qa.length > 0 && (
       <section class="bg-[#F5F5F5]">
         <div class="mx-auto max-w-[900px] px-5 lg:px-12 py-20">
-          <div class="text-center">
-            <div class="font-[Bebas_Neue] text-[20px] uppercase tracking-wider text-[#101010]">FAQ</div>
-            <div class="mx-auto mt-2 mb-6 h-[3px] w-12 bg-[#004AAD]" aria-hidden="true"></div>
-            <h2 class="font-[Bebas_Neue] text-[36px] sm:text-[44px] leading-[1.08] uppercase font-medium text-[#1D1D1D]">
+          <div class="text-center mb-10">
+            <h2 class="font-[Bebas_Neue] text-[42px] sm:text-[50px] lg:text-[55px] leading-[1] font-medium text-[#333333]">
               {faqSection.heading}
             </h2>
             {faqSection.intro.map((p) => (
-              <p class="mt-6 text-[16px] leading-[28px] text-[#7A7A7A]">{p}</p>
+              <p class="mt-4 font-[Roboto] text-[16px] leading-[26px] text-[#7A7A7A]">{p}</p>
             ))}
           </div>
-          <div class="mt-12 space-y-3">
+          <div class="space-y-3">
             {faqSection.qa.map((qa, i) => (
               <details class="bg-white" open={i === 0}>
                 <summary class="w-full flex items-center justify-between gap-6 px-6 py-5 text-left cursor-pointer">
-                  <span class="font-[Bebas_Neue] text-[20px] sm:text-[22px] uppercase text-[#1D1D1D]">{qa.question}</span>
+                  <span class="font-[Bebas_Neue] text-[20px] sm:text-[22px] text-[#1D1D1D]">{qa.question}</span>
                   <span class="faq-icon-wrap flex h-8 w-8 shrink-0 items-center justify-center text-white bg-[#1D1D1D]">
                     <span class="faq-icon-plus text-[18px]">+</span>
                     <span class="faq-icon-minus text-[18px]">−</span>
                   </span>
                 </summary>
-                <div class="px-6 pb-6 -mt-1 text-[16px] leading-[28px] text-[#7A7A7A]">{qa.answer}</div>
+                <div class="px-6 pb-6 -mt-1 font-[Roboto] text-[16px] leading-[26px] text-[#4D4D4D]">{qa.answer}</div>
               </details>
             ))}
           </div>

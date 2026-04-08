@@ -59,6 +59,9 @@ const downloads = [
   [`${UPLOAD}/Sliding-Door-Repair-a.jpg`, "public/images/services/sliding-door-repair-a.jpg"],
   [`${UPLOAD}/Sliding-Door-Repair-b.jpg`, "public/images/services/sliding-door-repair-b.jpg"],
   [`${UPLOAD}/Sliding-Door-Repair-c.jpg`, "public/images/services/sliding-door-repair-c.jpg"],
+  // Sliding Door Installation has only -a and -b in the original; the live site reuses
+  // a sliding-door-replacement variant for its Why Choose Us image — we save it as -c.
+  [`${UPLOAD}/sliding-door-replacement-image-c-1.jpg`, "public/images/services/sliding-door-installation-c.jpg"],
   ...[
     "sliding-door-replacement",
     "sliding-door-installation",
