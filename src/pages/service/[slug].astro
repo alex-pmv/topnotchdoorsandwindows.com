@@ -22,6 +22,12 @@ export function getStaticPaths() {
 
 const { service } = Astro.props;
 const slug = service.slug;
+
+// Most services have 3 detail images (a/b/c). Sliding Door Installation only has 2.
+const detailImageCount = slug === "sliding-door-installation" ? 2 : 3;
+const detailImages = ["a", "b", "c"]
+  .slice(0, detailImageCount)
+  .map((letter) => `/images/services/${slug}-${letter}.jpg`);
 const content = (serviceContent as Record<string, ServiceContent>)[slug] || { h1: service.title, intro: null, secondParagraph: null };
 ---
 
@@ -50,6 +56,25 @@ const content = (serviceContent as Record<string, ServiceContent>)[slug] || { h1
           <a href="#contact" class="mt-8 inline-flex items-center justify-center gap-2 px-[30px] py-[15px] font-medium text-[16px] leading-[26px] bg-[#004AAD] text-white border-2 border-[#004AAD] hover:bg-[#003a87] transition-colors">
             Get a Free Estimate
           </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-[#F5F5F5]">
+      <div class="mx-auto max-w-[1240px] px-5 lg:px-12 py-16 lg:py-20">
+        <div class="text-center mb-10">
+          <div class="font-[Bebas_Neue] text-[20px] uppercase tracking-wider text-[#101010]">Our Work</div>
+          <div class="mx-auto mt-2 mb-6 h-[3px] w-12 bg-[#004AAD]" aria-hidden="true"></div>
+          <h2 class="font-[Bebas_Neue] text-[32px] sm:text-[40px] leading-[1.08] uppercase font-medium text-[#1D1D1D]">
+            {service.title} in Action
+          </h2>
+        </div>
+        <div class={`grid gap-6 ${detailImageCount === 2 ? "grid-cols-1 md:grid-cols-2" : "grid-cols-1 md:grid-cols-3"}`}>
+          {detailImages.map((src, i) => (
+            <div class="aspect-[4/3] overflow-hidden bg-white shadow-[0_4px_16px_rgba(0,0,0,0.05)]">
+              <img src={src} alt={`${service.title} example ${i + 1}`} class="h-full w-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" />
+            </div>
+          ))}
         </div>
       </div>
     </section>

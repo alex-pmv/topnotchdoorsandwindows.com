@@ -40,6 +40,39 @@ const downloads = [
   [`${UPLOAD}/cropped-New-Sliding-Door-Repair-Service-Card-39-32x32.png`, "public/seo/favicon-32.png"],
   [`${UPLOAD}/cropped-New-Sliding-Door-Repair-Service-Card-39-192x192.png`, "public/seo/favicon-192.png"],
   [`${UPLOAD}/cropped-New-Sliding-Door-Repair-Service-Card-39-180x180.png`, "public/seo/apple-touch-icon.png"],
+
+  // About-page imagery
+  [`${UPLOAD}/about-top-notch.jpg`, "public/images/about-top-notch.jpg"],
+  [`${UPLOAD}/about-sliding-doors.jpg`, "public/images/about-sliding-doors.jpg"],
+
+  // Blog hero
+  ["https://topnotchdoorsandwindows.com/wp-content/uploads/2026/03/commercial-door-entrance-v2.jpg", "public/images/blog/commercial-door-entrance-v2.jpg"],
+
+  // Per-service detail images: each service page on the live site has 3 inline shots
+  // (image-a / image-b / image-c). Sliding-Door-Repair uses an exceptional naming convention.
+  [`${UPLOAD}/Sliding-Door-Repair-a.jpg`, "public/images/services/sliding-door-repair-a.jpg"],
+  [`${UPLOAD}/Sliding-Door-Repair-b.jpg`, "public/images/services/sliding-door-repair-b.jpg"],
+  [`${UPLOAD}/Sliding-Door-Repair-c.jpg`, "public/images/services/sliding-door-repair-c.jpg"],
+  ...[
+    "sliding-door-replacement",
+    "sliding-door-installation",
+    "pocket-door-repair",
+    "pocket-door-installation",
+    "barn-door-installation",
+    "barn-door-repair",
+    "screen-door-installation",
+    "screen-door-repair",
+    "glass-repair-cutting",
+    "impact-window-installation",
+    "impact-window-replacement",
+    "impact-window-repair",
+    "commercial-door-services",
+  ].flatMap((slug) =>
+    ["a", "b", "c"].map((letter) => [
+      `${UPLOAD}/${slug}-image-${letter}.jpg`,
+      `public/images/services/${slug}-${letter}.jpg`,
+    ])
+  ),
 ];
 
 async function fetchOne([url, rel]) {
