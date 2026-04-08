@@ -10,18 +10,23 @@ import ContactSection from "@/components/ContactSection.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import Icon from "@/components/Icon.astro";
 import { LOCATIONS } from "@/data/site";
+import pagesContent from "@/data/pages-content.json";
 
 export function getStaticPaths() {
   return LOCATIONS.map((loc) => ({ params: { slug: loc.slug }, props: { loc } }));
 }
 
 const { loc } = Astro.props;
+const page = (pagesContent as Record<string, any>)[`loc-${loc.slug}`];
+const aboutSection = page?.sections.find((s: any) => s.heading.startsWith("Discover"));
+const aboutParagraphs: string[] = aboutSection?.intro || [];
+const heroH1: string = page?.h1 || `Door Repair & Window Repair Solutions in ${loc.name}`;
 ---
 
-<Layout title={`Door & Window Repair ${loc.name}, ${loc.state} — Top Notch Doors & Windows`}>
+<Layout title={page?.title || `Door & Window Repair ${loc.name}, ${loc.state} — Top Notch Doors & Windows`}>
   <SiteHeader />
   <main class="flex-1">
-    <InnerHero title={`Door Repair & Window Repair Solutions in ${loc.name}`} kicker={`Serving ${loc.name}, ${loc.state}`} />
+    <InnerHero title={heroH1} kicker={`Serving ${loc.name}, ${loc.state}`} />
 
     <section class="bg-white">
       <div class="mx-auto max-w-[1240px] px-5 lg:px-12 py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -29,17 +34,14 @@ const { loc } = Astro.props;
           <img src="/images/about.png" alt={`Door services in ${loc.name}`} width="952" height="1024" class="w-full h-auto" />
         </div>
         <div class="lg:col-span-7">
-          <div class="font-[Bebas_Neue] text-[20px] uppercase text-[#101010] tracking-wider">About {loc.name}</div>
+          <div class="font-[Bebas_Neue] text-[20px] uppercase text-[#101010] tracking-wider">{loc.name}, {loc.state}</div>
           <div class="mt-2 mb-6 h-[3px] w-12 bg-[#004AAD]" aria-hidden="true"></div>
           <h2 class="font-[Bebas_Neue] text-[36px] sm:text-[44px] lg:text-[48px] leading-[1.05] uppercase text-[#1D1D1D] font-medium">
             Discover Unmatched Door Solutions at Top Notch Doors & Windows
           </h2>
-          <p class="mt-6 text-[16px] leading-[28px] text-[#7A7A7A]">
-            At Top Notch Doors & Windows in {loc.name}, we are dedicated to providing affordable, high-quality service for all your door and window needs. Whether it's installation, repair, or maintenance, our team ensures every project is completed with the highest standards of craftsmanship and customer care.
-          </p>
-          <p class="mt-4 text-[16px] leading-[28px] text-[#7A7A7A]">
-            We offer warranties and free estimates for every service we provide, so you can have peace of mind knowing you're getting the best value. Simply give us a call at {loc.phoneDisplay} to get started and experience the Top Notch difference!
-          </p>
+          {aboutParagraphs.map((p) => (
+            <p class="mt-6 text-[16px] leading-[28px] text-[#7A7A7A]">{p}</p>
+          ))}
           {loc.address && (
             <div class="mt-6 inline-flex items-center gap-3 text-[16px] text-[#1D1D1D]">
               <span class="flex h-10 w-10 items-center justify-center bg-[#004AAD] text-white">
@@ -48,8 +50,8 @@ const { loc } = Astro.props;
               {loc.address}
             </div>
           )}
-          <div class="mt-6 inline-flex items-center gap-3 text-[16px] font-medium text-[#1D1D1D]">
-            <a href={`tel:${loc.phoneTel}`} class="flex items-center gap-3 hover:text-[#004AAD]">
+          <div class="mt-6">
+            <a href={`tel:${loc.phoneTel}`} class="inline-flex items-center gap-3 text-[18px] font-medium text-[#1D1D1D] hover:text-[#004AAD]">
               <span class="flex h-10 w-10 items-center justify-center bg-[#004AAD] text-white">
                 <Icon name="phone" class="h-4 w-4" />
               </span>

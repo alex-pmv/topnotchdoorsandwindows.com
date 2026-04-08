@@ -7,25 +7,23 @@ import CtaBannerSection from "@/components/CtaBannerSection.astro";
 import FaqSection from "@/components/FaqSection.astro";
 import ContactSection from "@/components/ContactSection.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
+import pagesContent from "@/data/pages-content.json";
+
+const page = (pagesContent as Record<string, any>)["about-us"];
+const aboutSection = page.sections.find((s: any) => s.heading.startsWith("Your Trusted Experts"));
+const aboutParagraphs: string[] = aboutSection?.intro || [];
 
 const STATS = [
   { value: "1,000+", label: "Projects Completed" },
   { value: "97%", label: "Referral Rate" },
   { value: "10+", label: "Years Delivering Quality" },
 ];
-
-const VALUES = [
-  { title: "Affordable, Transparent Pricing", body: "Free, no-obligation estimates with absolutely no hidden costs. What we quote is what you pay." },
-  { title: "Skilled & Friendly Technicians", body: "Our team is highly trained, experienced, and respectful of your home or business at every step." },
-  { title: "Warranty-Backed Workmanship", body: "We stand behind every job with solid warranties on parts and labor — your satisfaction is guaranteed." },
-  { title: "Fast Response, Local Support", body: "Florida-based and locally operated, so we respond fast and treat every customer like a neighbor." },
-];
 ---
 
-<Layout title="About Us — Top Notch Doors & Windows">
+<Layout title={page?.title || "About Us — Top Notch Doors & Windows"}>
   <SiteHeader />
   <main class="flex-1">
-    <InnerHero title="About Us" kicker="Get to Know Us" bgImage="/images/about-top-notch.jpg" />
+    <InnerHero title={page?.h1 || "About Us"} kicker="Get to Know Us" bgImage="/images/about-top-notch.jpg" />
 
     <section class="bg-white">
       <div class="mx-auto max-w-[1240px] px-5 lg:px-12 py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -38,19 +36,10 @@ const VALUES = [
           <h2 class="font-[Bebas_Neue] text-[40px] sm:text-[48px] leading-[1.05] uppercase text-[#1D1D1D] font-medium">
             Your Trusted Experts in Sliding Doors & Windows
           </h2>
-          <p class="mt-6 text-[16px] leading-[28px] text-[#7A7A7A]">
-            Welcome to Top Notch Doors & Windows — where quality craftsmanship meets dependable service. We're proud to be a local leader in sliding door and window solutions, bringing years of hands-on experience and a passion for excellence to every job we do.
-          </p>
-          <p class="mt-4 text-[16px] leading-[28px] text-[#7A7A7A]">
-            Whether you're looking for expert repair, professional installation, or reliable maintenance, our team is committed to delivering exceptional results that stand the test of time. From residential homes to commercial properties, we tailor our services to fit your specific needs and budget.
-          </p>
+          {aboutParagraphs.map((p) => (
+            <p class="mt-6 text-[16px] leading-[28px] text-[#7A7A7A]">{p}</p>
+          ))}
         </div>
-      </div>
-    </section>
-
-    <section class="bg-white">
-      <div class="mx-auto max-w-[1240px] px-5 lg:px-12 pb-20 lg:pb-24">
-        <img src="/images/about-sliding-doors.jpg" alt="Sliding doors installed by Top Notch" class="w-full h-auto shadow-[0_8px_24px_rgba(0,0,0,0.08)]" />
       </div>
     </section>
 
@@ -65,23 +54,9 @@ const VALUES = [
       </div>
     </section>
 
-    <section class="bg-[#F5F5F5]">
-      <div class="mx-auto max-w-[1240px] px-5 lg:px-12 py-20 lg:py-24">
-        <div class="text-center max-w-[900px] mx-auto">
-          <div class="font-[Bebas_Neue] text-[20px] uppercase tracking-wider text-[#101010]">Why Choose Us</div>
-          <div class="mx-auto mt-2 mb-6 h-[3px] w-12 bg-[#004AAD]" aria-hidden="true"></div>
-          <h2 class="font-[Bebas_Neue] text-[40px] sm:text-[48px] leading-[1.05] uppercase font-medium text-[#1D1D1D]">
-            What Sets Us Apart
-          </h2>
-        </div>
-        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-          {VALUES.map((v) => (
-            <div class="bg-white p-8">
-              <h3 class="font-[Bebas_Neue] text-[24px] uppercase text-[#1D1D1D]">{v.title}</h3>
-              <p class="mt-3 text-[16px] leading-[28px] text-[#7A7A7A]">{v.body}</p>
-            </div>
-          ))}
-        </div>
+    <section class="bg-white">
+      <div class="mx-auto max-w-[1240px] px-5 lg:px-12 pb-20">
+        <img src="/images/about-sliding-doors.jpg" alt="Sliding doors installed by Top Notch" class="w-full h-auto shadow-[0_8px_24px_rgba(0,0,0,0.08)]" />
       </div>
     </section>
 
