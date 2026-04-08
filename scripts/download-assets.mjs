@@ -51,8 +51,14 @@ const downloads = [
   [`${UPLOAD}/cta-banner-1.jpg`, "public/images/cta-banner-1.jpg"],
   [`${UPLOAD}/services-banner-a.jpg`, "public/images/services-banner-a.jpg"],
 
-  // Blog hero
+  // Blog hero + post body images
   ["https://topnotchdoorsandwindows.com/wp-content/uploads/2026/03/commercial-door-entrance-v2.jpg", "public/images/blog/commercial-door-entrance-v2.jpg"],
+  ["https://topnotchdoorsandwindows.com/wp-content/uploads/2026/03/steel-entry-doors.jpg", "public/images/blog/steel-entry-doors.jpg"],
+  ["https://topnotchdoorsandwindows.com/wp-content/uploads/2026/03/aluminum-glass-doors.jpg", "public/images/blog/aluminum-glass-doors.jpg"],
+  ["https://topnotchdoorsandwindows.com/wp-content/uploads/2026/03/hollow-metal-doors-v2.jpg", "public/images/blog/hollow-metal-doors-v2.jpg"],
+  ["https://topnotchdoorsandwindows.com/wp-content/uploads/2026/03/automatic-sliding-doors-v2.jpg", "public/images/blog/automatic-sliding-doors-v2.jpg"],
+  ["https://topnotchdoorsandwindows.com/wp-content/uploads/2026/03/door-security-features.jpg", "public/images/blog/door-security-features.jpg"],
+  ["https://topnotchdoorsandwindows.com/wp-content/uploads/2026/03/energy-efficient-doors-v2-1.jpg", "public/images/blog/energy-efficient-doors-v2-1.jpg"],
 
   // Per-service detail images: each service page on the live site has 3 inline shots
   // (image-a / image-b / image-c). Sliding-Door-Repair uses an exceptional naming convention.

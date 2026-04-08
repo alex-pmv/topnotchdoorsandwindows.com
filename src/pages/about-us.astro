@@ -47,20 +47,18 @@ const VALUES = [
   <main class="flex-1">
     <InnerHero title={page?.h1 || "About Us"} />
 
-    {/* About copy */}
+    {/* Section 1 — About copy: image LEFT (about-sliding-doors), text RIGHT */}
     <section class="bg-white">
-      <div class="mx-auto max-w-[1240px] px-5 lg:px-12 py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <div class="lg:col-span-5">
-          <img src="/images/about-top-notch.jpg" alt="Top Notch Doors & Windows" class="w-full h-auto" />
+      <div class="mx-auto max-w-[1200px] px-5 lg:px-12 py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-6">
+          <img src="/images/about-sliding-doors.jpg" alt="Top Notch Doors & Windows installations" class="w-full h-auto" />
         </div>
-        <div class="lg:col-span-7">
-          <div class="font-[Bebas_Neue] text-[20px] uppercase text-[#101010] tracking-wider">about us</div>
-          <div class="mt-2 mb-6 h-[3px] w-12 bg-[#004AAD]" aria-hidden="true"></div>
-          <h2 class="font-[Bebas_Neue] text-[36px] sm:text-[44px] lg:text-[48px] leading-[1.05] uppercase text-[#1D1D1D] font-medium">
+        <div class="lg:col-span-6">
+          <h2 class="font-[Bebas_Neue] text-[42px] sm:text-[50px] lg:text-[55px] leading-[1] text-[#333333] font-medium">
             Your Trusted Experts in Sliding Doors & Windows
           </h2>
           {aboutParagraphs.map((p) => (
-            <p class="mt-6 text-[16px] leading-[28px] text-[#7A7A7A]">{p}</p>
+            <p class="mt-6 font-[Roboto] text-[16px] leading-[26px] text-[#4D4D4D]">{p}</p>
           ))}
           <div class="mt-8 flex flex-wrap gap-4">
             <PrimaryButton href={`tel:${PHONE_TEL}`} variant="solid">
@@ -73,35 +71,44 @@ const VALUES = [
       </div>
     </section>
 
-    {/* Stats strip */}
+    {/* Section 2 — Stats strip */}
     <section class="bg-white border-y border-[#E5E5E5]">
-      <div class="mx-auto max-w-[1240px] px-5 lg:px-12 py-12 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#E5E5E5]">
+      <div class="mx-auto max-w-[1200px] px-5 lg:px-12 py-12 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#E5E5E5]">
         {STATS.map((s) => (
           <div class="flex flex-col items-center justify-center text-center py-6 sm:py-2">
             <div class="font-[Bebas_Neue] text-[60px] leading-none text-[#004AAD]">{s.value}</div>
-            <div class="mt-2 text-[14px] font-medium uppercase tracking-[0.06em] text-[#1D1D1D]">{s.label}</div>
+            <div class="mt-2 font-[Roboto] text-[14px] font-medium uppercase tracking-[0.06em] text-[#1D1D1D]">{s.label}</div>
           </div>
         ))}
       </div>
     </section>
 
-    {/* Why Choose Us — 4 value cards */}
-    <section class="bg-[#F5F5F5]">
-      <div class="mx-auto max-w-[1240px] px-5 lg:px-12 py-20 lg:py-24">
-        <div class="text-center max-w-[900px] mx-auto">
-          <div class="font-[Bebas_Neue] text-[20px] uppercase tracking-wider text-[#101010]">Why choose us</div>
-          <div class="mx-auto mt-2 mb-6 h-[3px] w-12 bg-[#004AAD]" aria-hidden="true"></div>
-          <h2 class="font-[Bebas_Neue] text-[36px] sm:text-[44px] lg:text-[48px] leading-[1.05] uppercase font-medium text-[#1D1D1D]">
+    {/* Section 3 — Why Choose Us: image LEFT (about-top-notch), text + 4 cards RIGHT, same heading */}
+    <section class="bg-white">
+      <div class="mx-auto max-w-[1200px] px-5 lg:px-12 py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-6">
+          <img src="/images/about-top-notch.jpg" alt="Top Notch Doors & Windows team" class="w-full h-auto" />
+        </div>
+        <div class="lg:col-span-6">
+          <h2 class="font-[Bebas_Neue] text-[42px] sm:text-[50px] lg:text-[55px] leading-[1] text-[#333333] font-medium">
             Your Trusted Experts in Sliding Doors & Windows
           </h2>
-        </div>
-        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-          {VALUES.map((v) => (
-            <div class="bg-white p-8 border-l-4 border-[#004AAD]">
-              <h3 class="font-[Bebas_Neue] text-[24px] uppercase text-[#1D1D1D]">{v.title}</h3>
-              <p class="mt-3 text-[16px] leading-[28px] text-[#7A7A7A]">{v.body}</p>
-            </div>
-          ))}
+          <div class="mt-6 space-y-5">
+            {VALUES.map((v) => (
+              <div>
+                <h3 class="font-[Bebas_Neue] text-[22px] text-[#1D1D1D]">
+                  {v.title} <span class="font-[Roboto] text-[16px] font-normal text-[#4D4D4D]"> – {v.body}</span>
+                </h3>
+              </div>
+            ))}
+          </div>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <PrimaryButton href={`tel:${PHONE_TEL}`} variant="solid">
+              <Icon name="phone" class="h-4 w-4" />
+              {PHONE_DISPLAY}
+            </PrimaryButton>
+            <PrimaryButton href="#contact">Free Estimate</PrimaryButton>
+          </div>
         </div>
       </div>
     </section>

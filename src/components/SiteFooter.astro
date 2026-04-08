@@ -6,21 +6,25 @@ const firstFour = SERVICE_CATEGORIES.slice(0, 4);
 const remaining = SERVICE_CATEGORIES.slice(4);
 ---
 
-<footer class="bg-[#1D1D1D] text-white">
+<footer class="bg-white text-[#4D4D4D]">
   <div class="mx-auto max-w-[1240px] px-5 lg:px-12 pt-20 pb-10">
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
       <div class="lg:col-span-4">
-        <img src="/images/logo.png" alt={COMPANY} width="300" height="100" class="h-16 w-auto brightness-0 invert" />
-        <p class="mt-6 text-[14px] leading-[26px] text-white/70">
+        <img src="/images/logo.png" alt={COMPANY} width="300" height="100" class="h-16 w-auto" />
+        <p class="mt-6 font-[Roboto] text-[14px] leading-[26px] text-[#7A7A7A]">
           Proudly serving Florida & New York with expert door and window solutions you can rely on. Quality craftsmanship, honest pricing, and service that's truly Top Notch.
         </p>
-        <div class="mt-6 space-y-3 text-[14px]">
-          <a href={`tel:${PHONE_TEL}`} class="flex items-center gap-2 text-white hover:text-[#6EC1E4]">
-            <Icon name="phone" class="h-4 w-4" />
+        <div class="mt-6 space-y-3 font-[Roboto] text-[14px]">
+          <a href={`tel:${PHONE_TEL}`} class="flex items-center gap-2 text-[#1D1D1D] hover:text-[#004AAD]">
+            <span class="flex h-9 w-9 items-center justify-center bg-[#004AAD] text-white">
+              <Icon name="phone" class="h-4 w-4" />
+            </span>
             {PHONE_DISPLAY}
           </a>
-          <div class="flex items-center gap-2 text-white/80">
-            <Icon name="map-pin" class="h-4 w-4" />
+          <div class="flex items-center gap-2 text-[#1D1D1D]">
+            <span class="flex h-9 w-9 items-center justify-center bg-[#004AAD] text-white">
+              <Icon name="map-pin" class="h-4 w-4" />
+            </span>
             Servicing Florida & New York
           </div>
         </div>
@@ -28,10 +32,19 @@ const remaining = SERVICE_CATEGORIES.slice(4);
 
       {firstFour.map((cat) => (
         <div class="lg:col-span-2">
-          <h3 class="font-[Bebas_Neue] text-[20px] uppercase mb-4">{cat.label}</h3>
-          <ul class="space-y-2 text-[14px]">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="block h-[6px] w-[6px] bg-[#004AAD]" aria-hidden="true"></span>
+            <h3 class="font-[Bebas_Neue] text-[20px] uppercase text-[#101010] leading-none m-0">
+              {cat.label}
+            </h3>
+          </div>
+          <ul class="space-y-[15px]">
             {cat.services.map((s) => (
-              <li><a href={s.href} class="text-white/70 hover:text-white">{s.title}</a></li>
+              <li>
+                <a href={s.href} class="font-[Bebas_Neue] text-[18px] tracking-[0.02em] text-[#777777] hover:text-[#004AAD] leading-none">
+                  {s.title}
+                </a>
+              </li>
             ))}
           </ul>
         </div>
@@ -41,24 +54,42 @@ const remaining = SERVICE_CATEGORIES.slice(4);
     <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
       {remaining.map((cat) => (
         <div class="lg:col-span-3">
-          <h3 class="font-[Bebas_Neue] text-[20px] uppercase mb-4">{cat.label}</h3>
-          <ul class="space-y-2 text-[14px]">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="block h-[6px] w-[6px] bg-[#004AAD]" aria-hidden="true"></span>
+            <h3 class="font-[Bebas_Neue] text-[20px] uppercase text-[#101010] leading-none m-0">
+              {cat.label}
+            </h3>
+          </div>
+          <ul class="space-y-[15px]">
             {cat.services.map((s) => (
-              <li><a href={s.href} class="text-white/70 hover:text-white">{s.title}</a></li>
+              <li>
+                <a href={s.href} class="font-[Bebas_Neue] text-[18px] tracking-[0.02em] text-[#777777] hover:text-[#004AAD] leading-none">
+                  {s.title}
+                </a>
+              </li>
             ))}
           </ul>
         </div>
       ))}
       <div class="lg:col-span-3">
-        <h3 class="font-[Bebas_Neue] text-[20px] uppercase mb-4">More</h3>
-        <ul class="space-y-2 text-[14px]">
-          <li><a href="#" class="text-white/70 hover:text-white">Blog</a></li>
-          <li><a href="#contact" class="text-white/70 hover:text-white">Contact Us</a></li>
+        <div class="flex items-center gap-2 mb-4">
+          <span class="block h-[6px] w-[6px] bg-[#004AAD]" aria-hidden="true"></span>
+          <h3 class="font-[Bebas_Neue] text-[20px] uppercase text-[#101010] leading-none m-0">More</h3>
+        </div>
+        <ul class="space-y-[15px]">
+          <li>
+            <a href="/blog/" class="font-[Bebas_Neue] text-[18px] tracking-[0.02em] text-[#777777] hover:text-[#004AAD] leading-none">Blog</a>
+          </li>
+          <li>
+            <a href="/contact-us/" class="font-[Bebas_Neue] text-[18px] tracking-[0.02em] text-[#777777] hover:text-[#004AAD] leading-none">Contact Us</a>
+          </li>
         </ul>
       </div>
     </div>
+  </div>
 
-    <div class="mt-16 border-t border-white/10 pt-6 text-center text-[14px] text-white/60">
+  <div class="bg-[#004AAD] text-white">
+    <div class="mx-auto max-w-[1240px] px-5 lg:px-12 py-5 text-center font-[Roboto] text-[14px]">
       © 2025 {COMPANY}. All Rights Reserved.
     </div>
   </div>
