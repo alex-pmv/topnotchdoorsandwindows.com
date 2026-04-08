@@ -25,7 +25,7 @@ import { NAV, PHONE_DISPLAY, PHONE_TEL, SERVICE_CATEGORIES } from "@/data/site";
         <img src="/images/logo.png" alt="Top Notch Doors & Windows" width="300" height="100" class="h-[64px] w-auto" />
       </a>
 
-      <nav class="hidden lg:flex items-center gap-9 text-[14px] font-medium uppercase tracking-wider text-[#1D1D1D]">
+      <nav class="hidden lg:flex items-center gap-9 text-[16px] font-medium uppercase tracking-wider text-[#1D1D1D]">
         {NAV.map((item) => (
           <div class="group static lg:static">
             <a href={item.href} class="inline-flex items-center gap-1 py-2 transition-colors hover:text-[#004AAD]">
@@ -33,19 +33,24 @@ import { NAV, PHONE_DISPLAY, PHONE_TEL, SERVICE_CATEGORIES } from "@/data/site";
               {(item.children || item.megaMenu) && <Icon name="chevron-down" class="h-3 w-3" />}
             </a>
 
-            {/* Mega-menu for Services: full-width panel with all 6 categories grouped */}
+            {/* Mega-menu for Services: full-width panel matching the live site's layout */}
             {item.megaMenu && (
-              <div class="absolute left-0 right-0 top-full bg-white shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 border-t-2 border-[#004AAD]">
-                <div class="mx-auto max-w-[1240px] px-5 lg:px-12 py-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+              <div class="absolute left-0 right-0 top-full bg-white shadow-[0_10px_25px_0_rgba(0,0,0,0.1)] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+                <div class="mx-auto max-w-[1240px] px-5 lg:px-12 py-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-8 gap-y-10">
                   {SERVICE_CATEGORIES.map((cat) => (
                     <div>
-                      <h4 class="font-[Bebas_Neue] text-[18px] uppercase text-[#004AAD] tracking-wider mb-3">
-                        {cat.label}
-                      </h4>
-                      <ul class="space-y-2">
+                      {/* Section title — Bebas Neue 20px with brand-blue 6px bar */}
+                      <div class="flex items-center gap-2 mb-5">
+                        <span class="block h-[6px] w-[6px] bg-[#004AAD]" aria-hidden="true"></span>
+                        <h4 class="font-[Bebas_Neue] text-[20px] uppercase text-[#101010] leading-none m-0">
+                          {cat.label}
+                        </h4>
+                      </div>
+                      <ul class="space-y-[15px]">
                         {cat.services.map((s) => (
                           <li>
-                            <a href={s.href} class="block text-[13px] normal-case text-[#4D4D4D] hover:text-[#004AAD] leading-snug">
+                            <a href={s.href} class="group/link inline-flex items-center gap-2 font-[Bebas_Neue] text-[18px] tracking-[0.02em] text-[#777777] hover:text-[#004AAD] leading-none transition-colors">
+                              <span class="text-[12px] text-[#004AAD] group-hover/link:translate-x-0.5 transition-transform" aria-hidden="true">▸</span>
                               {s.title}
                             </a>
                           </li>
@@ -57,11 +62,12 @@ import { NAV, PHONE_DISPLAY, PHONE_TEL, SERVICE_CATEGORIES } from "@/data/site";
               </div>
             )}
 
-            {/* Simple dropdown for Locations */}
+            {/* Locations dropdown — matches live site default-width style */}
             {item.children && !item.megaMenu && (
-              <div class="absolute mt-0 w-60 bg-white shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 border-t-2 border-[#004AAD]">
+              <div class="absolute mt-0 w-[260px] bg-white shadow-[0_10px_25px_0_rgba(0,0,0,0.1)] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 py-3">
                 {item.children.map((child) => (
-                  <a href={child.href} class="block px-5 py-3 text-[13px] normal-case text-[#4D4D4D] hover:bg-[#F5F5F5] hover:text-[#004AAD] border-b border-[#F0F0F0] last:border-b-0">
+                  <a href={child.href} class="group/link flex items-center gap-2 px-6 py-3 font-[Bebas_Neue] text-[18px] tracking-[0.02em] normal-case text-[#777777] hover:text-[#004AAD] hover:bg-[#F8F8F8] transition-colors">
+                    <span class="text-[12px] text-[#004AAD] group-hover/link:translate-x-0.5 transition-transform" aria-hidden="true">▸</span>
                     {child.label}
                   </a>
                 ))}
