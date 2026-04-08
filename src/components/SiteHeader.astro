@@ -27,10 +27,21 @@ import { NAV, PHONE_DISPLAY, PHONE_TEL } from "@/data/site";
 
       <nav class="hidden lg:flex items-center gap-9 text-[14px] font-medium uppercase tracking-wider text-[#1D1D1D]">
         {NAV.map((item) => (
-          <a href={item.href} class="inline-flex items-center gap-1 transition-colors hover:text-[#004AAD]">
-            {item.label}
-            {item.hasDropdown && <Icon name="chevron-down" class="h-3 w-3" />}
-          </a>
+          <div class="relative group">
+            <a href={item.href} class="inline-flex items-center gap-1 py-2 transition-colors hover:text-[#004AAD]">
+              {item.label}
+              {item.children && <Icon name="chevron-down" class="h-3 w-3" />}
+            </a>
+            {item.children && (
+              <div class="absolute left-0 top-full mt-0 w-60 bg-white shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 border-t-2 border-[#004AAD]">
+                {item.children.map((child) => (
+                  <a href={child.href} class="block px-5 py-3 text-[13px] normal-case text-[#4D4D4D] hover:bg-[#F5F5F5] hover:text-[#004AAD] border-b border-[#F0F0F0] last:border-b-0">
+                    {child.label}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
         ))}
       </nav>
 

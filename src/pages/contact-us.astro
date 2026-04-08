@@ -1,0 +1,18 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import InnerHero from "@/components/InnerHero.astro";
+import ContactSection from "@/components/ContactSection.astro";
+import FaqSection from "@/components/FaqSection.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+---
+
+<Layout title="Contact Us — Top Notch Doors & Windows">
+  <SiteHeader />
+  <main class="flex-1">
+    <InnerHero title="Contact Us" kicker="Get In Touch" />
+    <ContactSection />
+    <FaqSection />
+  </main>
+  <SiteFooter />
+</Layout>

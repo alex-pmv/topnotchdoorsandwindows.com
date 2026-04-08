@@ -2,6 +2,7 @@ export interface Service {
   title: string;
   image: string;
   href: string;
+  slug: string;
 }
 
 export interface ServiceCategory {
@@ -23,7 +24,16 @@ export interface FaqItem {
 export interface NavItem {
   label: string;
   href: string;
-  hasDropdown?: boolean;
+  children?: NavItem[];
+}
+
+export interface Location {
+  slug: string;
+  name: string;
+  state: string;
+  phoneDisplay: string;
+  phoneTel: string;
+  address?: string;
 }
 
 export const PHONE_DISPLAY = "(954) 932-0764";
@@ -31,57 +41,79 @@ export const PHONE_TEL = "+19549320764";
 export const COMPANY = "Top Notch Doors & Windows";
 export const TAGLINE = "Fast, Reliable, Affordable";
 
+export const LOCATIONS: Location[] = [
+  { slug: "miami", name: "Miami", state: "FL", phoneDisplay: "(954) 932-0764", phoneTel: "+19549320764" },
+  { slug: "palm-beach", name: "Palm Beach", state: "FL", phoneDisplay: "(954) 932-0764", phoneTel: "+19549320764" },
+  { slug: "weston", name: "Weston", state: "FL", phoneDisplay: "(954) 932-0764", phoneTel: "+19549320764" },
+  { slug: "new-york", name: "New York", state: "NY", phoneDisplay: "(646) 914-9984", phoneTel: "+16469149984", address: "130 7th Ave unit 3, New York, NY 10014" },
+];
+
 export const NAV: NavItem[] = [
-  { label: "Services", href: "#services", hasDropdown: true },
-  { label: "Locations", href: "#", hasDropdown: true },
-  { label: "About Us", href: "#about" },
-  { label: "Contact Us", href: "#contact" },
-  { label: "Blog", href: "#" },
+  {
+    label: "Services",
+    href: "/#services",
+    children: [
+      { label: "Sliding Door Repair", href: "/service/sliding-door-repair/" },
+      { label: "Pocket Door Repair", href: "/service/pocket-door-repair/" },
+      { label: "Barn Door Installation", href: "/service/barn-door-installation/" },
+      { label: "Glass Repair and Cutting", href: "/service/glass-repair-and-cutting/" },
+      { label: "Impact Window Installation", href: "/service/impact-window-installation/" },
+      { label: "Commercial Door Services", href: "/service/commercial-door-services/" },
+    ],
+  },
+  {
+    label: "Locations",
+    href: "#",
+    children: LOCATIONS.map((l) => ({ label: l.name, href: `/location/${l.slug}/` })),
+  },
+  { label: "About Us", href: "/about-us/" },
+  { label: "Contact Us", href: "/contact-us/" },
+  { label: "Blog", href: "/blog/" },
 ];
 
 export const SERVICE_CATEGORIES: ServiceCategory[] = [
   {
     label: "Sliding Doors",
     services: [
-      { title: "Sliding Door Repair", image: "/images/services/sliding-door-repair.jpg", href: "#" },
-      { title: "Sliding Door Replacement", image: "/images/services/sliding-door-replacement.jpg", href: "#" },
-      { title: "Sliding Door Installation", image: "/images/services/sliding-door-installation.jpg", href: "#" },
+      { slug: "sliding-door-repair", title: "Sliding Door Repair", image: "/images/services/sliding-door-repair.jpg", href: "/service/sliding-door-repair/" },
+      { slug: "sliding-door-replacement", title: "Sliding Door Replacement", image: "/images/services/sliding-door-replacement.jpg", href: "/service/sliding-door-replacement/" },
+      { slug: "sliding-door-installation", title: "Sliding Door Installation", image: "/images/services/sliding-door-installation.jpg", href: "/service/sliding-door-installation/" },
     ],
   },
   {
     label: "Pocket Doors",
     services: [
-      { title: "Pocket Door Repair", image: "/images/services/pocket-door-repair.jpg", href: "#" },
-      { title: "Pocket Door Installation", image: "/images/services/pocket-door-installation.jpg", href: "#" },
+      { slug: "pocket-door-repair", title: "Pocket Door Repair", image: "/images/services/pocket-door-repair.jpg", href: "/service/pocket-door-repair/" },
+      { slug: "pocket-door-installation", title: "Pocket Door Installation", image: "/images/services/pocket-door-installation.jpg", href: "/service/pocket-door-installation/" },
     ],
   },
   {
     label: "Barn Doors",
     services: [
-      { title: "Barn Door Installation", image: "/images/services/barn-door-installation.jpg", href: "#" },
-      { title: "Barn Door Repair", image: "/images/services/barn-door-repair.jpg", href: "#" },
+      { slug: "barn-door-installation", title: "Barn Door Installation", image: "/images/services/barn-door-installation.jpg", href: "/service/barn-door-installation/" },
+      { slug: "barn-door-repair", title: "Barn Door Repair", image: "/images/services/barn-door-repair.jpg", href: "/service/barn-door-repair/" },
     ],
   },
   {
     label: "Screen Doors",
     services: [
-      { title: "Screen Door Installation", image: "/images/services/screen-door-installation.jpg", href: "#" },
-      { title: "Screen Door Repair", image: "/images/services/screen-door-repair.jpg", href: "#" },
+      { slug: "screen-door-installation", title: "Screen Door Installation", image: "/images/services/screen-door-installation.jpg", href: "/service/screen-door-installation/" },
+      { slug: "screen-door-repair", title: "Screen Door Repair", image: "/images/services/screen-door-repair.jpg", href: "/service/screen-door-repair/" },
     ],
   },
   {
     label: "Glass & Window Services",
     services: [
-      { title: "Glass Repair and Cutting", image: "/images/services/glass-repair-cutting.jpg", href: "#" },
-      { title: "Impact Window Installation", image: "/images/services/impact-window-installation.jpg", href: "#" },
-      { title: "Impact Window Replacement", image: "/images/services/impact-window-replacement.jpg", href: "#" },
-      { title: "Impact Window Repair", image: "/images/services/impact-window-repair.jpg", href: "#" },
+      { slug: "glass-repair-and-cutting", title: "Glass Repair and Cutting", image: "/images/services/glass-repair-cutting.jpg", href: "/service/glass-repair-and-cutting/" },
+      { slug: "impact-window-installation", title: "Impact Window Installation", image: "/images/services/impact-window-installation.jpg", href: "/service/impact-window-installation/" },
+      { slug: "impact-window-replacement", title: "Impact Window Replacement", image: "/images/services/impact-window-replacement.jpg", href: "/service/impact-window-replacement/" },
+      { slug: "impact-window-repair", title: "Impact Window Repair", image: "/images/services/impact-window-repair.jpg", href: "/service/impact-window-repair/" },
     ],
   },
   {
     label: "Commercial Services",
     services: [
-      { title: "Commercial Door Services", image: "/images/services/commercial-door-services.jpg", href: "#" },
+      { slug: "commercial-door-services", title: "Commercial Door Services", image: "/images/services/commercial-door-services.jpg", href: "/service/commercial-door-services/" },
     ],
   },
 ];
