@@ -4,15 +4,17 @@ interface Props {
   kicker?: string;
   bgImage?: string;
 }
-const { title, kicker = "Top Notch Doors & Windows", bgImage = "/images/hero-banner-1.jpg" } = Astro.props;
+const { title, kicker, bgImage = "/images/inner-hero-banner.jpg" } = Astro.props;
 ---
 
 <section class="relative isolate overflow-hidden">
   <div class="absolute inset-0 -z-20 bg-cover bg-center" style={`background-image:url('${bgImage}')`}></div>
-  <div class="absolute inset-0 -z-10 bg-black/55"></div>
-  <div class="mx-auto max-w-[1240px] px-5 lg:px-12 py-24 lg:py-28 text-center text-white">
-    <div class="font-[Bebas_Neue] text-[16px] uppercase tracking-[0.18em] text-white/80">{kicker}</div>
-    <h1 class="mt-4 font-[Bebas_Neue] text-[44px] sm:text-[56px] lg:text-[64px] leading-[1.05] uppercase font-medium">
+  <div class="absolute inset-0 -z-10 bg-[#004AAD]/60"></div>
+  <div class="mx-auto max-w-[1240px] px-5 lg:px-12 py-[120px] text-center text-white">
+    {kicker && (
+      <div class="font-[Bebas_Neue] text-[16px] uppercase tracking-[0.18em] text-white/80">{kicker}</div>
+    )}
+    <h1 class={`font-[Bebas_Neue] text-[48px] sm:text-[64px] lg:text-[75px] leading-[1.05] uppercase font-medium ${kicker ? "mt-4" : ""}`}>
       {title}
     </h1>
   </div>

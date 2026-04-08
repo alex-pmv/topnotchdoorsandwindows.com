@@ -56,7 +56,7 @@ const otherSections = page?.sections.filter(
 <Layout title={page?.title || `${service.title} — Top Notch Doors & Windows`}>
   <SiteHeader />
   <main class="flex-1">
-    <InnerHero title={page?.h1 || service.title} kicker="Our Services" bgImage={service.image} />
+    <InnerHero title={page?.h1 || service.title} />
 
     {/* Intro: image + headline + paragraphs */}
     <section class="bg-white">

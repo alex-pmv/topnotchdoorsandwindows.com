@@ -45,6 +45,12 @@ const downloads = [
   [`${UPLOAD}/about-top-notch.jpg`, "public/images/about-top-notch.jpg"],
   [`${UPLOAD}/about-sliding-doors.jpg`, "public/images/about-sliding-doors.jpg"],
 
+  // Inner-page hero banners (used on every /about-us, /service/*, /location/*, /contact-us)
+  [`${UPLOAD}/SCREEN-DOOR-BANNER.jpg`, "public/images/inner-hero-banner.jpg"],
+  [`${UPLOAD}/CTA-Banner.jpg`, "public/images/cta-banner.jpg"],
+  [`${UPLOAD}/cta-banner-1.jpg`, "public/images/cta-banner-1.jpg"],
+  [`${UPLOAD}/services-banner-a.jpg`, "public/images/services-banner-a.jpg"],
+
   // Blog hero
   ["https://topnotchdoorsandwindows.com/wp-content/uploads/2026/03/commercial-door-entrance-v2.jpg", "public/images/blog/commercial-door-entrance-v2.jpg"],
 
