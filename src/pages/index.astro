@@ -1,0 +1,28 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import HeroSection from "@/components/HeroSection.astro";
+import CountersSection from "@/components/CountersSection.astro";
+import AboutSection from "@/components/AboutSection.astro";
+import ServicesSection from "@/components/ServicesSection.astro";
+import CtaBannerSection from "@/components/CtaBannerSection.astro";
+import TestimonialsSection from "@/components/TestimonialsSection.astro";
+import FaqSection from "@/components/FaqSection.astro";
+import ContactSection from "@/components/ContactSection.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+---
+
+<Layout>
+  <SiteHeader />
+  <main class="flex-1">
+    <HeroSection />
+    <CountersSection />
+    <AboutSection />
+    <ServicesSection />
+    <CtaBannerSection />
+    <TestimonialsSection />
+    <FaqSection />
+    <ContactSection />
+  </main>
+  <SiteFooter />
+</Layout>

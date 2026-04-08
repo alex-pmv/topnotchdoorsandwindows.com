@@ -1,0 +1,42 @@
+---
+import Icon from "./Icon.astro";
+import { NAV, PHONE_DISPLAY, PHONE_TEL } from "@/data/site";
+---
+
+<header class="sticky top-0 z-50 w-full">
+  <!-- Top utility bar -->
+  <div class="bg-[#004AAD] text-white">
+    <div class="mx-auto flex max-w-[1240px] items-center justify-end gap-8 px-5 lg:px-12 py-2 text-[14px]">
+      <span class="hidden sm:inline-flex items-center gap-2">
+        <Icon name="map-pin" class="h-4 w-4" />
+        Serving Florida & New York
+      </span>
+      <a href={`tel:${PHONE_TEL}`} class="inline-flex items-center gap-2 hover:opacity-90">
+        <Icon name="phone" class="h-4 w-4" />
+        {PHONE_DISPLAY}
+      </a>
+    </div>
+  </div>
+
+  <!-- Main nav -->
+  <div class="bg-white shadow-[0_1px_0_rgba(0,0,0,0.06)]">
+    <div class="mx-auto flex h-[100px] max-w-[1240px] items-center justify-between px-5 lg:px-12">
+      <a href="/" aria-label="Top Notch Doors & Windows" class="flex items-center">
+        <img src="/images/logo.png" alt="Top Notch Doors & Windows" width="300" height="100" class="h-[64px] w-auto" />
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-9 text-[14px] font-medium uppercase tracking-wider text-[#1D1D1D]">
+        {NAV.map((item) => (
+          <a href={item.href} class="inline-flex items-center gap-1 transition-colors hover:text-[#004AAD]">
+            {item.label}
+            {item.hasDropdown && <Icon name="chevron-down" class="h-3 w-3" />}
+          </a>
+        ))}
+      </nav>
+
+      <button type="button" aria-label="Menu" class="lg:hidden inline-flex h-10 w-10 items-center justify-center text-[#1D1D1D]">
+        <Icon name="menu" class="h-6 w-6" />
+      </button>
+    </div>
+  </div>
+</header>

@@ -1,4 +1,30 @@
-import type { FaqItem, NavItem, ServiceCategory, Testimonial } from "@/types/site";
+export interface Service {
+  title: string;
+  image: string;
+  href: string;
+}
+
+export interface ServiceCategory {
+  label: string;
+  services: Service[];
+}
+
+export interface Testimonial {
+  quote: string;
+  name: string;
+  location: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface NavItem {
+  label: string;
+  href: string;
+  hasDropdown?: boolean;
+}
 
 export const PHONE_DISPLAY = "(954) 932-0764";
 export const PHONE_TEL = "+19549320764";
@@ -6,26 +32,8 @@ export const COMPANY = "Top Notch Doors & Windows";
 export const TAGLINE = "Fast, Reliable, Affordable";
 
 export const NAV: NavItem[] = [
-  {
-    label: "Services",
-    href: "#services",
-    children: [
-      { label: "Sliding Door Repair", href: "#services" },
-      { label: "Pocket Door Repair", href: "#services" },
-      { label: "Barn Door Installation", href: "#services" },
-      { label: "Impact Window Installation", href: "#services" },
-    ],
-  },
-  {
-    label: "Locations",
-    href: "#",
-    children: [
-      { label: "Miami", href: "#" },
-      { label: "Palm Beach", href: "#" },
-      { label: "Weston", href: "#" },
-      { label: "New York", href: "#" },
-    ],
-  },
+  { label: "Services", href: "#services", hasDropdown: true },
+  { label: "Locations", href: "#", hasDropdown: true },
   { label: "About Us", href: "#about" },
   { label: "Contact Us", href: "#contact" },
   { label: "Blog", href: "#" },

@@ -1,0 +1,65 @@
+---
+import Icon from "./Icon.astro";
+import { COMPANY, PHONE_DISPLAY, PHONE_TEL, SERVICE_CATEGORIES } from "@/data/site";
+
+const firstFour = SERVICE_CATEGORIES.slice(0, 4);
+const remaining = SERVICE_CATEGORIES.slice(4);
+---
+
+<footer class="bg-[#1D1D1D] text-white">
+  <div class="mx-auto max-w-[1240px] px-5 lg:px-12 pt-20 pb-10">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-4">
+        <img src="/images/logo.png" alt={COMPANY} width="300" height="100" class="h-16 w-auto brightness-0 invert" />
+        <p class="mt-6 text-[14px] leading-[26px] text-white/70">
+          Proudly serving Florida & New York with expert door and window solutions you can rely on. Quality craftsmanship, honest pricing, and service that's truly Top Notch.
+        </p>
+        <div class="mt-6 space-y-3 text-[14px]">
+          <a href={`tel:${PHONE_TEL}`} class="flex items-center gap-2 text-white hover:text-[#6EC1E4]">
+            <Icon name="phone" class="h-4 w-4" />
+            {PHONE_DISPLAY}
+          </a>
+          <div class="flex items-center gap-2 text-white/80">
+            <Icon name="map-pin" class="h-4 w-4" />
+            Servicing Florida & New York
+          </div>
+        </div>
+      </div>
+
+      {firstFour.map((cat) => (
+        <div class="lg:col-span-2">
+          <h3 class="font-[Bebas_Neue] text-[20px] uppercase mb-4">{cat.label}</h3>
+          <ul class="space-y-2 text-[14px]">
+            {cat.services.map((s) => (
+              <li><a href={s.href} class="text-white/70 hover:text-white">{s.title}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
+      {remaining.map((cat) => (
+        <div class="lg:col-span-3">
+          <h3 class="font-[Bebas_Neue] text-[20px] uppercase mb-4">{cat.label}</h3>
+          <ul class="space-y-2 text-[14px]">
+            {cat.services.map((s) => (
+              <li><a href={s.href} class="text-white/70 hover:text-white">{s.title}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <div class="lg:col-span-3">
+        <h3 class="font-[Bebas_Neue] text-[20px] uppercase mb-4">More</h3>
+        <ul class="space-y-2 text-[14px]">
+          <li><a href="#" class="text-white/70 hover:text-white">Blog</a></li>
+          <li><a href="#contact" class="text-white/70 hover:text-white">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-16 border-t border-white/10 pt-6 text-center text-[14px] text-white/60">
+      © 2025 {COMPANY}. All Rights Reserved.
+    </div>
+  </div>
+</footer>
