@@ -1,9 +1,9 @@
 ---
 import Icon from "./Icon.astro";
-import { NAV, PHONE_DISPLAY, PHONE_TEL } from "@/data/site";
+import { NAV, PHONE_DISPLAY, PHONE_TEL, SERVICE_CATEGORIES } from "@/data/site";
 ---
 
-<header class="sticky top-0 z-50 w-full">
+<header class="sticky top-0 z-50 w-full group/header relative">
   <!-- Top utility bar -->
   <div class="bg-[#004AAD] text-white">
     <div class="mx-auto flex max-w-[1240px] items-center justify-end gap-8 px-5 lg:px-12 py-2 text-[14px]">
@@ -27,13 +27,39 @@ import { NAV, PHONE_DISPLAY, PHONE_TEL } from "@/data/site";
 
       <nav class="hidden lg:flex items-center gap-9 text-[14px] font-medium uppercase tracking-wider text-[#1D1D1D]">
         {NAV.map((item) => (
-          <div class="relative group">
+          <div class="group static lg:static">
             <a href={item.href} class="inline-flex items-center gap-1 py-2 transition-colors hover:text-[#004AAD]">
               {item.label}
-              {item.children && <Icon name="chevron-down" class="h-3 w-3" />}
+              {(item.children || item.megaMenu) && <Icon name="chevron-down" class="h-3 w-3" />}
             </a>
-            {item.children && (
-              <div class="absolute left-0 top-full mt-0 w-60 bg-white shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 border-t-2 border-[#004AAD]">
+
+            {/* Mega-menu for Services: full-width panel with all 6 categories grouped */}
+            {item.megaMenu && (
+              <div class="absolute left-0 right-0 top-full bg-white shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 border-t-2 border-[#004AAD]">
+                <div class="mx-auto max-w-[1240px] px-5 lg:px-12 py-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+                  {SERVICE_CATEGORIES.map((cat) => (
+                    <div>
+                      <h4 class="font-[Bebas_Neue] text-[18px] uppercase text-[#004AAD] tracking-wider mb-3">
+                        {cat.label}
+                      </h4>
+                      <ul class="space-y-2">
+                        {cat.services.map((s) => (
+                          <li>
+                            <a href={s.href} class="block text-[13px] normal-case text-[#4D4D4D] hover:text-[#004AAD] leading-snug">
+                              {s.title}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Simple dropdown for Locations */}
+            {item.children && !item.megaMenu && (
+              <div class="absolute mt-0 w-60 bg-white shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50 border-t-2 border-[#004AAD]">
                 {item.children.map((child) => (
                   <a href={child.href} class="block px-5 py-3 text-[13px] normal-case text-[#4D4D4D] hover:bg-[#F5F5F5] hover:text-[#004AAD] border-b border-[#F0F0F0] last:border-b-0">
                     {child.label}
