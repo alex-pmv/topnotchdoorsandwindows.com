@@ -135,3 +135,13 @@
     @apply font-sans;
   }
 }
+
+/* Hero crossfade slideshow — top layer fades in/out over the underlying banner-1 */
+@keyframes heroFade {
+  0%, 45% { opacity: 0; }
+  50%, 95% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.hero-fade {
+  animation: heroFade 10s ease-in-out infinite;
+}
