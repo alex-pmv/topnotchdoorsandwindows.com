@@ -4,6 +4,14 @@ import SiteHeader from "@/components/SiteHeader.astro";
 import InnerHero from "@/components/InnerHero.astro";
 import ContactSection from "@/components/ContactSection.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
+import InternalLinksBlock from "@/components/InternalLinksBlock.astro";
+import { ALL_SERVICES } from "@/data/site";
+
+const featuredServices = ALL_SERVICES.slice(0, 6).map((s) => ({
+  href: s.href,
+  label: s.title,
+  description: `Read about our ${s.title.toLowerCase()} options and pricing.`,
+}));
 
 const POSTS = [
   {
@@ -16,7 +24,10 @@ const POSTS = [
 ];
 ---
 
-<Layout title="Blog — Top Notch Doors & Windows">
+<Layout
+  title="Blog — Door & Window Tips | Top Notch Doors & Windows"
+  description="Expert tips, guides, and insights on doors, windows, and home improvement from the pros at Top Notch Doors & Windows — serving Florida and New York."
+>
   <SiteHeader />
   <main class="flex-1">
     <InnerHero title="Our Blog" kicker="Tips & Insights" />
@@ -44,6 +55,14 @@ const POSTS = [
         </div>
       </div>
     </section>
+
+    <InternalLinksBlock
+      kicker="From the Workshop"
+      heading="Featured Services to Explore"
+      intro="While you're here, take a look at some of our most popular door and window services."
+      links={featuredServices}
+      columns={3}
+    />
 
     <ContactSection />
   </main>

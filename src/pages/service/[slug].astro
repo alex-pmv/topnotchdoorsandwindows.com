@@ -2,13 +2,13 @@
 import Layout from "@/layouts/Layout.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
 import InnerHero from "@/components/InnerHero.astro";
-import ServicesSection from "@/components/ServicesSection.astro";
 import CtaBannerSection from "@/components/CtaBannerSection.astro";
 import ContactSection from "@/components/ContactSection.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import PrimaryButton from "@/components/PrimaryButton.astro";
 import Icon from "@/components/Icon.astro";
-import { ALL_SERVICES, PHONE_DISPLAY, PHONE_TEL } from "@/data/site";
+import InternalLinksBlock from "@/components/InternalLinksBlock.astro";
+import { ALL_SERVICES, SERVICE_CATEGORIES, LOCATIONS, PHONE_DISPLAY, PHONE_TEL } from "@/data/site";
 import pagesContent from "@/data/pages-content.json";
 
 interface PageSection {
@@ -67,138 +67,266 @@ const middleSection = page?.sections.find(
     !usedHeadings.has(s.heading) &&
     !/Get a free estimate|Schedule your free|Explore More Services|our wide range|Contact us|Frequently/i.test(s.heading)
 );
+
+const description = introSection?.intro?.[0]?.slice(0, 160) ||
+  `Professional ${service.title.toLowerCase()} in Florida and New York. Free estimates, warranty-backed service, fast response. Call (954) 932-0764.`;
+const seoTitle = `${service.title} in Florida & New York | Top Notch Doors & Windows`;
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: service.title,
+  description,
+  provider: { "@id": "https://topnotchdoorsandwindows.com/#business" },
+  areaServed: ["Florida", "New York"],
+  url: `https://topnotchdoorsandwindows.com${service.href}`,
+};
+
+const faqSchema = faqSection && faqSection.qa.length > 0
+  ? {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqSection.qa.map((qa) => ({
+        "@type": "Question",
+        name: qa.question,
+        acceptedAnswer: { "@type": "Answer", text: qa.answer },
+      })),
+    }
+  : null;
+
+const schemaBlocks = faqSchema ? [serviceSchema, faqSchema] : [serviceSchema];
+
+// Auto-interlink: replace first mention of other service names and location names with anchor tags.
+// Only links services OTHER than the current one, and limits to first occurrence per term.
+const linkClass = "text-[#004AAD] font-semibold hover:underline";
+const linkClassWhite = "text-white underline font-semibold";
+const otherServices = ALL_SERVICES.filter((s) => s.slug !== slug);
+const locationTerms = LOCATIONS.map((l) => ({ pattern: new RegExp(`\\b${l.name}\\b`, "i"), href: `/location/${l.slug}/`, label: l.name }));
+
+function autoLink(text: string, variant: "dark" | "light" = "dark"): string {
+  const cls = variant === "light" ? linkClassWhite : linkClass;
+  const linked = new Set<string>();
+  let result = text;
+  // Link services (first match only per service)
+  for (const s of otherServices) {
+    if (linked.has(s.slug)) continue;
+    const escaped = s.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const re = new RegExp(`\\b(${escaped})\\b`, "i");
+    if (re.test(result)) {
+      result = result.replace(re, `<a href="${s.href}" class="${cls}">$1</a>`);
+      linked.add(s.slug);
+    }
+  }
+  // Link locations (first match only per location, skip if already inside an <a>)
+  for (const l of locationTerms) {
+    const key = l.href;
+    if (linked.has(key)) continue;
+    if (l.pattern.test(result)) {
+      // Avoid linking text already inside an anchor tag
+      result = result.replace(new RegExp(`(?!<a[^>]*>)\\b(${l.label})\\b(?![^<]*</a>)`, "i"), `<a href="${l.href}" class="${cls}">$1</a>`);
+      linked.add(key);
+    }
+  }
+  return result;
+}
+
+// Related services: same category first, then fill from other categories — exclude current
+const currentCategory = SERVICE_CATEGORIES.find((c) => c.services.some((s) => s.slug === slug));
+const sameCategoryServices = currentCategory?.services.filter((s) => s.slug !== slug) || [];
+const otherCategoryServices = ALL_SERVICES.filter(
+  (s) => s.slug !== slug && !sameCategoryServices.find((x) => x.slug === s.slug)
+);
+const relatedServices = [...sameCategoryServices, ...otherCategoryServices].slice(0, 6);
+
+const relatedLinks = relatedServices.map((s) => ({
+  href: s.href,
+  label: s.title,
+  description: `Professional ${s.title.toLowerCase()} across Florida & New York.`,
+}));
+
+const serviceAreaLinks = LOCATIONS.map((loc) => ({
+  href: `/location/${loc.slug}/`,
+  label: `${service.title} in ${loc.name}`,
+  description: `Serving ${loc.name}, ${loc.state} with fast, warranty-backed service.`,
+}));
 ---
 
-<Layout title={page?.title || `${service.title} — Top Notch Doors & Windows`}>
+<Layout
+  title={seoTitle}
+  description={description}
+  ogImage={service.image}
+  schema={schemaBlocks}
+>
   <SiteHeader />
   <main class="flex-1">
     <InnerHero title={page?.h1 || service.title} />
 
-    {/* Section 1 — Intro: image LEFT, text RIGHT */}
+    {/* Section 1 — Intro: image LEFT, text RIGHT inside a solid blue card */}
     <section class="bg-white">
       <div class="mx-auto max-w-[1200px] px-5 lg:px-12 py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div class="lg:col-span-6">
-          <img src={images.intro} alt={service.title} class="w-full h-auto" />
+          <img src={images.intro} alt={service.title} class="w-full h-auto rounded-lg shadow-[0_8px_24px_rgba(0,0,0,0.08)]" loading="lazy" />
         </div>
         <div class="lg:col-span-6">
-          <h2 class="font-[Bebas_Neue] text-[42px] sm:text-[50px] lg:text-[55px] leading-[1] text-[#333333] font-medium">
-            {service.title}
-          </h2>
-          {introSection?.intro.map((p) => (
-            <p class="mt-6 font-[Roboto] text-[16px] leading-[26px] text-[#4D4D4D]">{p}</p>
-          ))}
-          <div class="mt-8 flex flex-wrap gap-4">
-            <PrimaryButton href={`tel:${PHONE_TEL}`} variant="solid">
-              <Icon name="phone" class="h-4 w-4" />
-              {PHONE_DISPLAY}
-            </PrimaryButton>
-            <PrimaryButton href="#contact">Free Estimate</PrimaryButton>
+          <div class="bg-[#004AAD] text-white p-8 lg:p-10 rounded-lg shadow-[0_12px_32px_rgba(0,74,173,0.25)]">
+            <h2 class="font-[Bebas_Neue] text-[36px] sm:text-[44px] lg:text-[50px] leading-[1] font-medium uppercase">
+              {service.title}
+            </h2>
+            <div class="mt-3 mb-5 h-[3px] w-12 bg-white" aria-hidden="true"></div>
+            {introSection?.intro.map((p) => (
+              <p class="mt-4 font-[Roboto] text-[15px] leading-[26px] text-white/90" set:html={autoLink(p, "light")} />
+            ))}
+            <div class="mt-7 flex flex-wrap gap-3">
+              <PrimaryButton href={`tel:${PHONE_TEL}`} variant="solid-white">
+                <Icon name="phone" class="h-4 w-4" />
+                {PHONE_DISPLAY}
+              </PrimaryButton>
+              <PrimaryButton href="#contact" variant="outline-white">Free Estimate</PrimaryButton>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    {/* Section 2 — Benefits: image RIGHT, text LEFT */}
+    {/* Section 2 — Benefits: image RIGHT, text LEFT — light gray bg with blue left border */}
     {benefitsSection && (
-      <section class="bg-white">
-        <div class="mx-auto max-w-[1200px] px-5 lg:px-12 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div class="lg:col-span-6 lg:order-1 order-2">
-            <h2 class="font-[Bebas_Neue] text-[42px] sm:text-[50px] lg:text-[55px] leading-[1] text-[#333333] font-medium">
+      <section class="bg-[#F8FAFD] border-t-4 border-[#004AAD]">
+        <div class="mx-auto max-w-[1200px] px-5 lg:px-12 py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-6 lg:order-1 order-2 border-l-4 border-[#004AAD] pl-6">
+            <div class="font-[Bebas_Neue] text-[16px] uppercase tracking-[0.18em] text-[#004AAD]">Benefits</div>
+            <div class="mt-2 mb-4 h-[3px] w-10 bg-[#004AAD]" aria-hidden="true"></div>
+            <h2 class="font-[Bebas_Neue] text-[36px] sm:text-[44px] lg:text-[50px] leading-[1] text-[#1D1D1D] font-medium uppercase">
               {benefitsSection.heading}
             </h2>
             {benefitsSection.intro.map((p) => (
-              <p class="mt-6 font-[Roboto] text-[16px] leading-[26px] text-[#4D4D4D]">{p}</p>
+              <p class="mt-5 font-[Roboto] text-[16px] leading-[26px] text-[#4D4D4D]" set:html={autoLink(p)} />
             ))}
             {benefitsSection.bullets.length > 0 && (
-              <p class="mt-4 font-[Roboto] text-[16px] leading-[26px] text-[#4D4D4D]">
-                {benefitsSection.bullets.map((b, i) => (
-                  <>{i > 0 && <br />}• {b}</>
+              <ul class="mt-5 space-y-2">
+                {benefitsSection.bullets.map((b) => (
+                  <li class="font-[Roboto] text-[16px] leading-[26px] text-[#4D4D4D] flex gap-2">
+                    <span class="text-[#004AAD] font-bold mt-0.5" aria-hidden="true">▸</span>
+                    <span set:html={autoLink(b)} />
+                  </li>
                 ))}
-              </p>
+              </ul>
             )}
           </div>
           <div class="lg:col-span-6 lg:order-2 order-1">
-            <img src={images.benefits} alt={benefitsSection.heading} class="w-full h-auto" />
+            <img src={images.benefits} alt={benefitsSection.heading} class="w-full h-auto rounded-lg shadow-[0_8px_24px_rgba(0,0,0,0.08)]" loading="lazy" />
           </div>
         </div>
       </section>
     )}
 
-    {/* Section 3 — Why Choose: image LEFT, text RIGHT */}
+    {/* Section 3 — Why Choose: image LEFT, text RIGHT in a bordered white card */}
     {whySection && (
-      <section class="bg-white">
-        <div class="mx-auto max-w-[1200px] px-5 lg:px-12 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <section class="bg-white border-t-4 border-[#004AAD]">
+        <div class="mx-auto max-w-[1200px] px-5 lg:px-12 py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div class="lg:col-span-6">
-            <img src={images.why} alt={whySection.heading} class="w-full h-auto" />
+            <img src={images.why} alt={whySection.heading} class="w-full h-auto rounded-lg shadow-[0_8px_24px_rgba(0,0,0,0.08)]" loading="lazy" />
           </div>
-          <div class="lg:col-span-6">
-            <h2 class="font-[Bebas_Neue] text-[42px] sm:text-[50px] lg:text-[55px] leading-[1] text-[#333333] font-medium">
+          <div class="lg:col-span-6 border-2 border-[#004AAD] rounded-lg p-7 lg:p-8 bg-white">
+            <div class="font-[Bebas_Neue] text-[16px] uppercase tracking-[0.18em] text-[#004AAD]">Why Us</div>
+            <div class="mt-2 mb-4 h-[3px] w-10 bg-[#004AAD]" aria-hidden="true"></div>
+            <h2 class="font-[Bebas_Neue] text-[36px] sm:text-[44px] lg:text-[50px] leading-[1] text-[#1D1D1D] font-medium uppercase">
               {whySection.heading}
             </h2>
             {whySection.intro.map((p) => (
-              <p class="mt-6 font-[Roboto] text-[16px] leading-[26px] text-[#4D4D4D]">{p}</p>
+              <p class="mt-5 font-[Roboto] text-[16px] leading-[26px] text-[#4D4D4D]" set:html={autoLink(p)} />
             ))}
             {whySection.bullets.length > 0 && (
-              <p class="mt-4 font-[Roboto] text-[16px] leading-[26px] text-[#4D4D4D]">
-                {whySection.bullets.map((b, i) => (
-                  <>{i > 0 && <br />}• {b}</>
+              <ul class="mt-5 space-y-2">
+                {whySection.bullets.map((b) => (
+                  <li class="font-[Roboto] text-[16px] leading-[26px] text-[#4D4D4D] flex gap-2">
+                    <span class="text-[#004AAD] font-bold mt-0.5" aria-hidden="true">▸</span>
+                    <span set:html={autoLink(b)} />
+                  </li>
                 ))}
-              </p>
+              </ul>
             )}
           </div>
         </div>
       </section>
     )}
 
-    {/* Section 4 — Middle text-only block (Restore / Protect / Upgrade etc.) — full width, no image */}
+    {/* Section 4 — Middle text-only block: full-width with blue background panel */}
     {middleSection && (
       <section class="bg-white">
-        <div class="mx-auto max-w-[1200px] px-5 lg:px-12 py-12 lg:py-16">
-          <h2 class="font-[Bebas_Neue] text-[42px] sm:text-[50px] lg:text-[55px] leading-[1] text-[#333333] font-medium">
-            {middleSection.heading}
-          </h2>
-          {middleSection.intro.map((p) => (
-            <p class="mt-6 font-[Roboto] text-[16px] leading-[26px] text-[#4D4D4D]">{p}</p>
-          ))}
-          {middleSection.bullets.length > 0 && (
-            <p class="mt-4 font-[Roboto] text-[16px] leading-[26px] text-[#4D4D4D]">
-              {middleSection.bullets.map((b, i) => (
-                <>{i > 0 && <br />}• {b}</>
-              ))}
-            </p>
-          )}
+        <div class="mx-auto max-w-[1200px] px-5 lg:px-12 py-16 lg:py-20">
+          <div class="bg-[#004AAD] text-white rounded-lg p-8 lg:p-12 shadow-[0_12px_32px_rgba(0,74,173,0.2)]">
+            <div class="font-[Bebas_Neue] text-[16px] uppercase tracking-[0.18em] text-white/80">Important</div>
+            <div class="mt-2 mb-4 h-[3px] w-10 bg-white" aria-hidden="true"></div>
+            <h2 class="font-[Bebas_Neue] text-[36px] sm:text-[44px] lg:text-[50px] leading-[1] font-medium uppercase">
+              {middleSection.heading}
+            </h2>
+            {middleSection.intro.map((p) => (
+              <p class="mt-5 font-[Roboto] text-[16px] leading-[26px] text-white/90 max-w-[900px]" set:html={autoLink(p, "light")} />
+            ))}
+            {middleSection.bullets.length > 0 && (
+              <ul class="mt-5 space-y-2 max-w-[900px]">
+                {middleSection.bullets.map((b) => (
+                  <li class="font-[Roboto] text-[16px] leading-[26px] text-white/90 flex gap-2">
+                    <span class="text-white font-bold mt-0.5" aria-hidden="true">▸</span>
+                    <span set:html={autoLink(b)} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         </div>
       </section>
     )}
 
-    {/* Section 5 — Process: image LEFT, text RIGHT */}
+    {/* Section 5 — Process: image LEFT, text RIGHT — light gray bg with blue left border */}
     {processSection && (
-      <section class="bg-white">
-        <div class="mx-auto max-w-[1200px] px-5 lg:px-12 py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <section class="bg-[#F8FAFD] border-t-4 border-[#004AAD]">
+        <div class="mx-auto max-w-[1200px] px-5 lg:px-12 py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div class="lg:col-span-6">
-            <img src={images.process} alt={processSection.heading} class="w-full h-auto" />
+            <img src={images.process} alt={processSection.heading} class="w-full h-auto rounded-lg shadow-[0_8px_24px_rgba(0,0,0,0.08)]" loading="lazy" />
           </div>
-          <div class="lg:col-span-6">
-            <h2 class="font-[Bebas_Neue] text-[42px] sm:text-[50px] lg:text-[55px] leading-[1] text-[#333333] font-medium">
+          <div class="lg:col-span-6 border-l-4 border-[#004AAD] pl-6">
+            <div class="font-[Bebas_Neue] text-[16px] uppercase tracking-[0.18em] text-[#004AAD]">Our Process</div>
+            <div class="mt-2 mb-4 h-[3px] w-10 bg-[#004AAD]" aria-hidden="true"></div>
+            <h2 class="font-[Bebas_Neue] text-[36px] sm:text-[44px] lg:text-[50px] leading-[1] text-[#1D1D1D] font-medium uppercase">
               {processSection.heading}
             </h2>
             {processSection.intro.map((p) => (
-              <p class="mt-6 font-[Roboto] text-[16px] leading-[26px] text-[#4D4D4D]">{p}</p>
+              <p class="mt-5 font-[Roboto] text-[16px] leading-[26px] text-[#4D4D4D]" set:html={autoLink(p)} />
             ))}
             {processSection.bullets.length > 0 && (
-              <p class="mt-4 font-[Roboto] text-[16px] leading-[26px] text-[#4D4D4D]">
-                {processSection.bullets.map((b, i) => (
-                  <>{i > 0 && <br />}• {b}</>
+              <ul class="mt-5 space-y-2">
+                {processSection.bullets.map((b) => (
+                  <li class="font-[Roboto] text-[16px] leading-[26px] text-[#4D4D4D] flex gap-2">
+                    <span class="text-[#004AAD] font-bold mt-0.5" aria-hidden="true">▸</span>
+                    <span set:html={autoLink(b)} />
+                  </li>
                 ))}
-              </p>
+              </ul>
             )}
           </div>
         </div>
       </section>
     )}
 
-    {/* Related services — uses the existing ServicesSection card grid */}
-    <ServicesSection />
+    {/* Related services — same-category first, then top picks from other categories */}
+    <InternalLinksBlock
+      kicker="Related Services"
+      heading="Other Door & Window Services You Might Need"
+      intro="Explore the full range of expert door and window solutions we offer across Florida and New York."
+      links={relatedLinks}
+      columns={3}
+    />
+
+    {/* Service Areas — interlinks this service to every location page */}
+    <InternalLinksBlock
+      kicker="Service Areas"
+      heading={`${service.title} Near You`}
+      intro={`We provide ${service.title.toLowerCase()} throughout Florida and New York. Choose your location below to learn more about service in your area.`}
+      links={serviceAreaLinks}
+      columns={4}
+      variant="dark"
+    />
 
     <CtaBannerSection />
 
@@ -224,7 +352,7 @@ const middleSection = page?.sections.find(
                     <span class="faq-icon-minus text-[18px]">−</span>
                   </span>
                 </summary>
-                <div class="px-6 pb-6 -mt-1 font-[Roboto] text-[16px] leading-[26px] text-[#4D4D4D]">{qa.answer}</div>
+                <div class="px-6 pb-6 -mt-1 font-[Roboto] text-[16px] leading-[26px] text-[#4D4D4D]" set:html={autoLink(qa.answer)} />
               </details>
             ))}
           </div>

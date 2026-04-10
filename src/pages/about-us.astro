@@ -9,12 +9,23 @@ import ContactSection from "@/components/ContactSection.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import PrimaryButton from "@/components/PrimaryButton.astro";
 import Icon from "@/components/Icon.astro";
+import InternalLinksBlock from "@/components/InternalLinksBlock.astro";
 import pagesContent from "@/data/pages-content.json";
-import { PHONE_DISPLAY, PHONE_TEL } from "@/data/site";
+import { PHONE_DISPLAY, PHONE_TEL, LOCATIONS } from "@/data/site";
+
+const locationLinks = LOCATIONS.map((loc) => ({
+  href: `/location/${loc.slug}/`,
+  label: `${loc.name}, ${loc.state}`,
+  description: `Trusted door & window service in ${loc.name}.`,
+}));
 
 const page = (pagesContent as Record<string, any>)["about-us"];
 const aboutSection = page.sections.find((s: any) => s.heading.startsWith("Your Trusted Experts"));
-const aboutParagraphs: string[] = aboutSection?.intro || [];
+// Strip stat-style lines (e.g., "1,000+ Projects Completed", "10+ Years delivering Quality")
+// since those numbers are already shown in the dedicated stats strip below this section.
+const aboutParagraphs: string[] = (aboutSection?.intro || []).filter(
+  (p: string) => !/^\s*[\d,]+\+?%?\s+/.test(p)
+);
 
 const STATS = [
   { value: "1,000+", label: "Projects Completed" },
@@ -25,11 +36,11 @@ const STATS = [
 const VALUES = [
   {
     title: "Affordable, Transparent Pricing",
-    body: "We believe great service shouldn't come with hidden costs. That's why we provide free, no-obligation estimates for all our services.",
+    body: 'We believe great service shouldn\'t come with hidden costs. That\'s why we provide <a href="/contact-us/" class="text-[#004AAD] font-semibold hover:underline">free, no-obligation estimates</a> for all our services.',
   },
   {
     title: "Skilled & Friendly Technicians",
-    body: "Our experienced team is not only highly trained, but also dedicated to treating your home or business with care and respect.",
+    body: 'Our experienced team handles everything from <a href="/service/sliding-door-repair/" class="text-[#004AAD] font-semibold hover:underline">sliding door repair</a> to <a href="/service/impact-window-installation/" class="text-[#004AAD] font-semibold hover:underline">impact window installation</a> with care and respect for your home or business.',
   },
   {
     title: "Warranty-Backed Workmanship",
@@ -37,12 +48,15 @@ const VALUES = [
   },
   {
     title: "Fast Response, Local Support",
-    body: "Based right here in Florida, we understand the needs of our community and are ready to respond quickly when you need us.",
+    body: 'Based in Florida and serving <a href="/location/new-york/" class="text-[#004AAD] font-semibold hover:underline">New York</a>, we understand local needs and respond quickly. See all our <a href="/#services" class="text-[#004AAD] font-semibold hover:underline">service areas</a>.',
   },
 ];
 ---
 
-<Layout title={page?.title || "About Us — Top Notch Doors & Windows"}>
+<Layout
+  title="About Us — Top Notch Doors & Windows | Florida & New York"
+  description="Meet the team behind Top Notch Doors & Windows. 10+ years, 1,000+ projects completed, 97% referral rate. Affordable pricing, skilled technicians, warranty-backed work across Florida & New York."
+>
   <SiteHeader />
   <main class="flex-1">
     <InnerHero title={page?.h1 || "About Us"} />
@@ -60,7 +74,7 @@ const VALUES = [
           {aboutParagraphs.map((p) => (
             <p class="mt-6 font-[Roboto] text-[16px] leading-[26px] text-[#4D4D4D]">{p}</p>
           ))}
-          <div class="mt-8 flex flex-wrap gap-4">
+          <div class="mt-6 flex flex-wrap gap-4">
             <PrimaryButton href={`tel:${PHONE_TEL}`} variant="solid">
               <Icon name="phone" class="h-4 w-4" />
               {PHONE_DISPLAY}
@@ -91,13 +105,13 @@ const VALUES = [
         </div>
         <div class="lg:col-span-6">
           <h2 class="font-[Bebas_Neue] text-[42px] sm:text-[50px] lg:text-[55px] leading-[1] text-[#333333] font-medium">
-            Your Trusted Experts in Sliding Doors & Windows
+            Why Choose Top Notch Doors & Windows
           </h2>
           <div class="mt-6 space-y-5">
             {VALUES.map((v) => (
               <div>
                 <h3 class="font-[Bebas_Neue] text-[22px] text-[#1D1D1D]">
-                  {v.title} <span class="font-[Roboto] text-[16px] font-normal text-[#4D4D4D]"> – {v.body}</span>
+                  {v.title} <span class="font-[Roboto] text-[16px] font-normal text-[#4D4D4D]" set:html={` &ndash; ${v.body}`} />
                 </h3>
               </div>
             ))}
@@ -115,6 +129,16 @@ const VALUES = [
 
     <CtaBannerSection />
     <ServicesSection />
+
+    <InternalLinksBlock
+      kicker="Where We Work"
+      heading="Service Areas Across Florida & New York"
+      intro="See how we serve homeowners and businesses in your city."
+      links={locationLinks}
+      columns={4}
+      variant="dark"
+    />
+
     <FaqSection />
     <ContactSection />
   </main>

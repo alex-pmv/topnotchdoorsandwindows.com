@@ -1,7 +1,16 @@
 ---
 import PrimaryButton from "./PrimaryButton.astro";
 import Icon from "./Icon.astro";
-import { PHONE_DISPLAY, PHONE_TEL } from "@/data/site";
+import { PHONE_DISPLAY as DEFAULT_PHONE_DISPLAY, PHONE_TEL as DEFAULT_PHONE_TEL } from "@/data/site";
+
+interface Props {
+  phoneDisplay?: string;
+  phoneTel?: string;
+}
+
+const { phoneDisplay = DEFAULT_PHONE_DISPLAY, phoneTel = DEFAULT_PHONE_TEL } = Astro.props;
+const PHONE_DISPLAY = phoneDisplay;
+const PHONE_TEL = phoneTel;
 ---
 
 <section class="relative isolate overflow-hidden">
@@ -21,7 +30,7 @@ import { PHONE_DISPLAY, PHONE_TEL } from "@/data/site";
       Ready to upgrade your doors and windows? Whether you need a quick repair or a full installation, our expert team is here to help. With free estimates, quality craftsmanship, and friendly service you can count on, there's no better time to take the next step.
     </p>
     <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
-      <PrimaryButton href={`tel:${PHONE_TEL}`} variant="outline-white">
+      <PrimaryButton href={`tel:${PHONE_TEL}`} variant="solid" class="!border-white">
         <Icon name="phone" class="h-4 w-4" />
         {PHONE_DISPLAY}
       </PrimaryButton>

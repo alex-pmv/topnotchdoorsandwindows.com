@@ -15,11 +15,24 @@
 html {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  color: var(--color-ink-mute);
+  color: var(--color-ink-soft);
   background-color: #ffffff;
+  font-weight: 500;
+}
+
+/* Make body copy slightly bolder and darker for legibility across all sections */
+p,
+li,
+blockquote,
+figcaption,
+summary span,
+details > div {
+  font-weight: 500;
 }
 
 /* Hero crossfade slideshow — top layer fades in/out over banner-1 */

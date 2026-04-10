@@ -7,7 +7,7 @@ interface Props {
 const { variant = "solid", href, class: className = "" } = Astro.props;
 
 const base =
-  "inline-flex items-center justify-center gap-2 px-[30px] py-[15px] font-medium text-[16px] leading-[26px] transition-colors duration-200 rounded-none border-2 cursor-pointer";
+  "inline-flex items-center justify-center gap-2 px-[30px] py-[15px] font-semibold text-[16px] leading-[26px] transition-colors duration-200 rounded-full border-2 cursor-pointer";
 
 const variantClasses: Record<string, string> = {
   solid: "bg-[#004AAD] text-white border-[#004AAD] hover:bg-[#003a87] hover:border-[#003a87]",
